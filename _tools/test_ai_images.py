@@ -10,12 +10,12 @@ import json
 import pathlib
 import sys
 
-sys.path.insert(0, r"c:\Users\aceto\OneDrive\Desktop\web and apps\DiOro\_tools")
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.stdout.reconfigure(encoding="utf-8")
 from PIL import Image, ImageDraw, ImageFilter                                   # noqa: E402
 import make_ai_images as M                                                      # noqa: E402
 
-OUT = pathlib.Path(r"c:\Users\aceto\OneDrive\Desktop\web and apps\DiOro\assets\img\shop")
+OUT = pathlib.Path(__file__).resolve().parent.parent / "assets" / "img" / "shop"
 passed = failed = 0
 
 

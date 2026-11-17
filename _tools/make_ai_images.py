@@ -48,7 +48,7 @@ usage:
     python _tools/make_ai_images.py --only rope-chain-14k-50
     python _tools/make_ai_images.py                      # every eligible placeholder item
     python _tools/make_ai_images.py --as-photo           # also clear the Illustration tag
-    python _tools/make_ai_images.py --env-file ../Minafy/.env
+    python _tools/make_ai_images.py --env-file PATH/TO/.env   # a local, untracked file holding the key
 
 After a run:  node _tools/prerender.mjs && python _tools/verify.py
 """

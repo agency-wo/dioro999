@@ -9,12 +9,15 @@
    PW_DIR overrides the Playwright install (default: the Minafy node_modules copy on this machine). */
 import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const require = createRequire(import.meta.url);
-const PW_DIR = process.env.PW_DIR || "C:/Users/aceto/OneDrive/Desktop/web and apps/Minafy/node_modules/playwright";
+// Playwright is borrowed from a sibling folder, matched whatever number the workspace puts before it.
+const WS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+const PW_HOST = readdirSync(WS).find((d) => d.replace(/^\d+ /, "") === "Minafy") || "Minafy";
+const PW_DIR = process.env.PW_DIR || path.join(WS, PW_HOST, "node_modules", "playwright");
 const { chromium } = require(PW_DIR);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = Number(process.env.SMOKE_PORT || 8131);
